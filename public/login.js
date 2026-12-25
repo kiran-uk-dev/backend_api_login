@@ -6,26 +6,20 @@ loginForm.addEventListener('submit', async (event) => {
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
 
-    const loginData = { email, password };
-
     try {
-        const response = await fetch('/api/auth/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(loginData)
+        const response = await axios.post('/api/auth/login', {
+            email,
+            password
         });
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            alert(data.message);
-            return;
-        }
-
-        alert(data.message);
+        console.log('Status:', response.status);
+        alert(response.data.message);
     } catch (error) {
-        alert('Unable to connect to the server');
+        if (error.response) {
+            console.log('Status:', error.response.status);
+            alert(error.response.data.message);
+        } else {
+            alert('Unable to connect to the server');
+        }
     }
 });

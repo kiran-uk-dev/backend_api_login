@@ -18,8 +18,8 @@ const login = async (req, res) => {
         );
 
         if (users.length === 0) {
-            return res.status(401).json({
-                message: 'Invalid email or password'
+            return res.status(404).json({
+                message: 'User not found'
             });
         }
 
@@ -29,12 +29,10 @@ const login = async (req, res) => {
             password,
             user.password
         );
-console.log('Email found:', user.email);
-console.log('Password matched:', isMatch);
 
         if (!isMatch) {
             return res.status(401).json({
-                message: 'Invalid email or password'
+                message: 'User not authorized'
             });
         }
 
@@ -46,7 +44,6 @@ console.log('Password matched:', isMatch);
                 email: user.email
             }
         });
-
     } catch (error) {
         console.error(error);
 
@@ -55,7 +52,6 @@ console.log('Password matched:', isMatch);
         });
     }
 };
-
 const signup = async (req, res) => {
     try {
         const { name, email, password } = req.body;
